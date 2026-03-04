@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3 uid="uid://demo_cinematic_camera"]
+
+[ext_resource type="Script" path="res://examples/demo_sequence.gd" id="1"]
+[ext_resource type="Script" path="res://addons/cinematic_camera/cinematic_camera.gd" id="2"]
+[ext_resource type="Script" path="res://addons/cinematic_camera/rail_follower.gd" id="3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_target"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_rail"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -10, 4, 10, 0, 0, 0, 0, 0, 0, 0, 6, 12, 0, 0, 0, 0, 0, 0, 10, 4, 10, 0, 0, 0, 0, 0, 0, 10, 3, -5),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+
+[node name="DemoScene" type="Node3D"]
+script = ExtResource("1")
+
+[node name="CinematicCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 20)
+script = ExtResource("2")
+default_fov = 60.0
+smoothing_speed = 5.0
+look_smoothing_speed = 8.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 10, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Target" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_target")
+
+[node name="SecondaryTarget" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -3)
+mesh = SubResource("BoxMesh_target")
+
+[node name="Pillar1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, -6, 2, 4)
+mesh = SubResource("BoxMesh_target")
+
+[node name="Pillar2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, 8, 3, -6)
+mesh = SubResource("BoxMesh_target")
+
+[node name="CameraRail" type="Path3D" parent="."]
+curve = SubResource("Curve3D_rail")
+
+[node name="RailFollower" type="Node3D" parent="."]
+script = ExtResource("3")
